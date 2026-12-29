@@ -38,3 +38,30 @@ https://github.com/torch/tutorials
 ## Credits
 
 These demos were slowly put together by: Clement Farabet & Roy Lowrance and e-lab
+
+## Running with Ravi
+
+The `suravi` folder has what is needed to run the examples with Ravi or Lua 5.3 and the
+Torch7 libraries of [Suravi](https://github.com/dibyendumajumdar/Suravi):
+
+* `run.lua` starts an example in the way the `th` shell did.
+* `gendata.lua` makes small synthetic datasets. The original downloads are gone, and the real
+  data can be used instead if you have it, as existing files are kept.
+* The other files are small stand-ins for packages that Suravi does not have. There are no plots,
+  image display or image files. If the real package is installed, it is used instead.
+
+Make the datasets once, then run an example from its own folder:
+
+```
+ravi suravi/gendata.lua
+cd train-on-cifar
+ravi ../suravi/run.lua train-on-cifar.lua -model linear -epochs 2
+```
+
+The training examples run without end unless the number of epochs is given
+(`--epochs` for `train-a-digit-classifier` and `train-face-detector`, `-epochs` for the others).
+
+These examples run: `linear-regression`, `logistic-regression`, `tensors`, `profiling` (CPU),
+`train-a-digit-classifier`, `train-face-detector`, `train-on-cifar` and `train-on-housenumbers`.
+The others need Qt, a camera, CUDA, or packages that have no stand-in. `person-detector` training
+has not been tried, as its dataset is missing.

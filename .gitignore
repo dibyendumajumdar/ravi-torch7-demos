@@ -35,3 +35,8 @@ train-face-detector-elab/face-dataset/*
 
 person-detector/INRIAPerson.zip
 person-detector/INRIAPerson/*
+
+# output of the training examples
+results/
+logs/
+loss_log.txt

@@ -22,6 +22,7 @@ opt = lapp[[
    -m,--momentum           (default 0.1)         momentum
    -d,--dropout            (default 0.5)         dropout amount
    -b,--batchSize          (default 128)         batch size
+   --epochs                (default 0)           number of epochs to run (0 = no limit)
    -t,--threads            (default 8)           number of threads
    -p,--type               (default float)       float or cuda
    -i,--devid              (default 1)           device ID (if using CUDA)
@@ -54,7 +55,9 @@ local test  = require 'test'
 ----------------------------------------------------------------------
 print(sys.COLORS.red .. '==> training!')
 
-while true do
+local nepochs = 0
+while opt.epochs == 0 or nepochs < opt.epochs do
+   nepochs = nepochs + 1
    train(data.trainData)
    test(data.testData)
 end

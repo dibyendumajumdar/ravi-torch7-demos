@@ -41,6 +41,7 @@ cmd:option('-weightDecay', 0, 'weight decay (SGD only)')
 cmd:option('-momentum', 0, 'momentum (SGD only)')
 cmd:option('-t0', 1, 'start averaging at t0 (ASGD only), in nb of epochs')
 cmd:option('-maxIter', 5, 'maximum nb of iterations for CG and LBFGS')
+cmd:option('-epochs', 0, 'number of epochs to run (0 = no limit)')
 cmd:option('-threads', 2, 'nb of threads to use')
 cmd:text()
 opt = cmd:parse(arg)
@@ -144,15 +145,19 @@ end
 
 -- load dataset
 trainData = {
-   data = torch.Tensor(50000, 3072),
-   labels = torch.Tensor(50000),
    size = function() return trsize end
 }
 for i = 0,4 do
    subset = torch.load('cifar-10-batches-t7/data_batch_' .. (i+1) .. '.t7', 'ascii')
-   trainData.data[{ {i*10000+1, (i+1)*10000} }] = subset.data:t()
-   trainData.labels[{ {i*10000+1, (i+1)*10000} }] = subset.labels
+   local n = subset.data:size(2) -- 10000 in the real dataset
+   if i == 0 then
+      trainData.data = torch.Tensor(5*n, 3072)
+      trainData.labels = torch.Tensor(5*n)
+   end
+   trainData.data[{ {i*n+1, (i+1)*n} }] = subset.data:t()
+   trainData.labels[{ {i*n+1, (i+1)*n} }] = subset.labels
 end
+trsize = math.min(trsize, trainData.data:size(1))
 trainData.labels = trainData.labels + 1
 
 subset = torch.load('cifar-10-batches-t7/test_batch.t7', 'ascii')
@@ -162,6 +167,7 @@ testData = {
    size = function() return tesize end
 }
 testData.labels = testData.labels + 1
+tesize = math.min(tesize, testData.data:size(1))
 
 -- resize dataset (if using small version)
 trainData.data = trainData.data[{ {1,trsize} }]
@@ -443,7 +449,9 @@ end
 ----------------------------------------------------------------------
 -- and train!
 --
-while true do
+nepochs = 0
+while opt.epochs == 0 or nepochs < opt.epochs do
+   nepochs = nepochs + 1
    -- train/test
    trainAcc, trainErr = train(trainData)
    testAcc,  testErr  = test (testData)

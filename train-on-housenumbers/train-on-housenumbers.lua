@@ -51,6 +51,7 @@ cmd:option('-weightDecay', 0, 'weight decay (SGD only)')
 cmd:option('-momentum', 0, 'momentum (SGD only)')
 cmd:option('-t0', 1, 'start averaging at t0 (ASGD only), in nb of epochs')
 cmd:option('-maxIter', 2, 'maximum nb of iterations for CG and LBFGS')
+cmd:option('-epochs', 0, 'number of epochs to run (0 = no limit)')
 cmd:option('-threads', 2, 'nb of threads to use')
 cmd:text()
 opt = cmd:parse(arg)
@@ -150,8 +151,13 @@ trainData = {
    size = function() return trsize end
 }
 
+if not opt.extra then
+   trsize = math.min(trsize, trainData.data:size(1))
+end
+
 if opt.extra then
    loaded = torch.load(extra_file,'ascii')
+   trsize = math.min(trsize, trainData.data:size(1) + loaded.X:size(1))
    trdata = torch.Tensor(trsize,3,32,32)
    trdata[{ {1,(#trainData.data)[1]} }] = trainData.data
    trdata[{ {(#trainData.data)[1]+1,-1} }] = loaded.X:transpose(3,4)
@@ -171,6 +177,7 @@ testData = {
    labels = loaded.y[1],
    size = function() return tesize end
 }
+tesize = math.min(tesize, testData.data:size(1))
 
 ----------------------------------------------------------------------
 -- preprocess/normalize train/test sets
@@ -398,7 +405,9 @@ end
 ----------------------------------------------------------------------
 -- and train!
 --
-while true do
+nepochs = 0
+while opt.epochs == 0 or nepochs < opt.epochs do
+   nepochs = nepochs + 1
    -- train/test
    train(trainData)
    test(testData)

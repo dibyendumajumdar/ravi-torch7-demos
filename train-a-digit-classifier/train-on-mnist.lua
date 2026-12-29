@@ -40,6 +40,7 @@ local opt = lapp[[
    -i,--maxIter       (default 3)           maximum nb of iterations per batch, for LBFGS
    --coefL1           (default 0)           L1 penalty on the weights
    --coefL2           (default 0)           L2 penalty on the weights
+   --epochs           (default 0)           number of epochs to run (0 = no limit)
    -t,--threads       (default 4)           number of threads
 ]]
 
@@ -340,7 +341,9 @@ end
 ----------------------------------------------------------------------
 -- and train!
 --
-while true do
+nepochs = 0
+while opt.epochs == 0 or nepochs < opt.epochs do
+   nepochs = nepochs + 1
    -- train/test
    train(trainData)
    test(testData)

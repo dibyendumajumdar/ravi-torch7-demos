@@ -41,7 +41,9 @@ local tar = 'face-dataset.zip'
 
 
 --load from 'https://engineering.purdue.edu/elab/files/face-dataset.zip'
-if not paths.dirp('face-dataset') then
+-- face-dataset.t7 is made by ../suravi/gendata.lua
+local generated = paths.filep('face-dataset.t7')
+if not generated and not paths.dirp('face-dataset') then
    --os.execute('mkdir -p ' .. train_dir)
    os.execute('cd ' .. train_dir)
    os.execute('wget ' .. www .. tar)
@@ -57,21 +59,27 @@ print(sys.COLORS.red ..  '==> loading dataset')
 
 -- We load the dataset from disk
 -- data bg: from 0 to 28033; face: from 28034 to 41266
-local imagesAll = torch.Tensor(41267,3,32,32)
-local labelsAll = torch.Tensor(41267)
+local nimages = generated and 0 or 41267
+local imagesAll = torch.Tensor(nimages,3,32,32)
+local labelsAll = torch.Tensor(nimages)
 
 -- classes: GLOBAL var!
 classes = {'face','backg'}
 
 -- load backgrounds:
-for f=0,28033 do
+for f=0,math.min(28033, nimages-1) do
   imagesAll[f+1] = image.load('face-dataset/bg/bg_'..f..'.png') 
   labelsAll[f+1] = 2 -- 2 = background
 end
 -- load faces:
-for f=28034,41266 do
+for f=28034,nimages-1 do
   imagesAll[f+1] = image.load('face-dataset/face/face_'..f..'.png') 
   labelsAll[f+1] = 1 -- 1 = face
+end
+
+if generated then
+   local loaded = torch.load('face-dataset.t7')
+   imagesAll, labelsAll = loaded.data, loaded.labels
 end
 
 -- shuffle dataset: get shuffled indices in this variable:
