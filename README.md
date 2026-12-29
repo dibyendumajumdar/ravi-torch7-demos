@@ -47,8 +47,10 @@ Torch7 libraries of [Suravi](https://github.com/dibyendumajumdar/Suravi):
 * `run.lua` starts an example in the way the `th` shell did.
 * `gendata.lua` makes small synthetic datasets. The original downloads are gone, and the real
   data can be used instead if you have it, as existing files are kept.
-* The other files are small stand-ins for packages that Suravi does not have. There are no plots,
-  image display or image files. If the real package is installed, it is used instead.
+* The other files are small stand-ins for packages that Suravi does not have. If the real package
+  is installed, it is used instead.
+
+There are no plots and no image display.
 
 Make the datasets once, then run an example from its own folder:
 
@@ -62,6 +64,6 @@ The training examples run without end unless the number of epochs is given
 (`--epochs` for `train-a-digit-classifier` and `train-face-detector`, `-epochs` for the others).
 
 These examples run: `linear-regression`, `logistic-regression`, `tensors`, `profiling` (CPU),
-`train-a-digit-classifier`, `train-face-detector`, `train-on-cifar` and `train-on-housenumbers`.
+`train-a-digit-classifier`, `train-face-detector`, `train-on-cifar`, `train-on-housenumbers` and `load-data`.
 The others need Qt, a camera, CUDA, or packages that have no stand-in. `person-detector` training
 has not been tried, as its dataset is missing.
