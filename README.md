@@ -67,3 +67,7 @@ These examples run: `linear-regression`, `logistic-regression`, `tensors`, `prof
 `train-a-digit-classifier`, `train-face-detector`, `train-on-cifar`, `train-on-housenumbers` and `load-data`.
 The others need Qt, a camera, CUDA, or packages that have no stand-in. `person-detector` training
 has not been tried, as its dataset is missing.
+
+`char-gpt` is new in this repository: a small GPT that learns to write text character by
+character, written with the `autodiff` package of Suravi. It needs no dataset and is run
+directly (`lua train.lua` in its folder); see its [README](char-gpt/README.md).
