@@ -62,13 +62,9 @@ which is somewhat faster.
 **Threads.** The tensors of a model this small are too little work to share out among many
 threads, and with many threads a step gets slower, not faster: on a machine with 16 cores a
 step of the default run took 31 ms with 4 threads and 1.4 seconds with 16. `train.lua`
-therefore lets Torch use at most 4 threads (`-threads`). That setting does not reach the
-threads of OpenBLAS, if Torch was built with it, so on a machine with many cores also set
-the environment variable that both obey:
-
-```
-OMP_NUM_THREADS=4 lua train.lua
-```
+therefore lets Torch use at most 4 threads (`-threads`), and `sample.lua` does the same.
+A program of your own with small tensors should call `torch.setnumthreads` likewise, or be
+run with the environment variable `OMP_NUM_THREADS` set.
 
 With Ravi, run the scripts the same way (`ravi train.lua`). The JIT compiler does not make
 a difference: the time goes into the tensor operations.

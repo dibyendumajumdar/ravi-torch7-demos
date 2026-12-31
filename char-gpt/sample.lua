@@ -39,6 +39,8 @@ end
 model:loadStateDict(saved.state)
 model:eval()
 
+-- as in train.lua: with tensors this small more threads make it slower
+if torch.getnumthreads() > 4 then torch.setnumthreads(4) end
 torch.manualSeed(opt.seed)
 local start = opt.start
 if not start then
