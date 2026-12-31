@@ -64,6 +64,8 @@ if opt.threads > 0 and torch.getnumthreads() > opt.threads then
 end
 torch.manualSeed(opt.seed)
 local data = text.load(opt.data)
+text.checkBlockSize(data.train, opt.blockSize, 'training split')
+text.checkBlockSize(data.val, opt.blockSize, 'validation split')
 print(string.format('%d characters of text, %d different ones', data.train:size(1) + data.val:size(1), data.vocabSize))
 
 local config = {

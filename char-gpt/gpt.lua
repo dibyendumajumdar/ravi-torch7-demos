@@ -158,7 +158,9 @@ end
 added, each drawn from the probabilities the model gives. A temperature below 1 makes
 likely characters more likely; topK keeps only the k most likely ones. ]]
 function GPT:generate(context, n, temperature, topK)
-   temperature = temperature or 1
+   if temperature == nil then temperature = 1 end
+   assert(type(temperature) == 'number' and temperature > 0 and temperature < math.huge,
+          'temperature must be a finite positive number')
    local blockSize = self.config.blockSize
    local out = context:clone()
    ad.noGrad(function()

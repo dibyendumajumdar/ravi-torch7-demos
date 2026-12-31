@@ -6,7 +6,7 @@ Writes text with a model saved by train.lua.
    -n 500             characters to write
    -start <text>      the beginning of the text (default: a line break, or the first
                       character the model knows)
-   -temperature 1     below 1: more of the likely characters
+   -temperature 1     positive and finite, below 1 favours likely characters
    -topK 0            if above 0: only the k most likely characters are considered
    -seed 1            seed of the random numbers
 ]]

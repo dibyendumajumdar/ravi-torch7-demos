@@ -102,9 +102,20 @@ function text.numbers(chars, s)
    return out
 end
 
+-- A full input window needs one more byte for its final target.
+function text.checkBlockSize(data, blockSize, name)
+   assert(type(blockSize) == 'number' and blockSize > 0 and blockSize % 1 == 0,
+          'blockSize must be a positive integer')
+   if data:nElement() <= blockSize then
+      error(string.format('%s has %d bytes, blockSize %d needs at least %d bytes',
+         name or 'data', data:nElement(), blockSize, blockSize + 1))
+   end
+end
+
 --[[ A random batch: `batchSize` rows of `blockSize` characters starting at random places,
 and the same rows moved on by one character, which are what the model has to predict. ]]
 function text.batch(data, batchSize, blockSize)
+   text.checkBlockSize(data, blockSize)
    local x = torch.LongTensor(batchSize, blockSize)
    local y = torch.LongTensor(batchSize, blockSize)
    local last = data:size(1) - blockSize

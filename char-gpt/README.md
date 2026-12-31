@@ -12,6 +12,8 @@ PyTorch. It runs on Lua 5.5 and on Ravi, on a CPU.
 | `train.lua` | Trains a model and prints a sample. |
 | `sample.lua` | Writes text with a saved model. |
 
+Run `lua test.lua` from this folder to check batch windows and sampling temperatures.
+
 ## Running it
 
 From this folder:
@@ -40,6 +42,10 @@ minute) it writes correct sentences:
 A small bird calls the river and the teacher calls a red house again. A small bird likes
 the river at night.
 ```
+
+Each of the training and validation splits needs at least `blockSize + 1` bytes
+for the input and its shifted target. Choose a smaller `-blockSize` for short
+texts. Sampling requires a finite `-temperature` greater than zero (default 1).
 
 To learn from a real text, give a file. Any plain text of a few hundred kilobytes or more
 will do, for example the collected plays of Shakespeare from Project Gutenberg:
